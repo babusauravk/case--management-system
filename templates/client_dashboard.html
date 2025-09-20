@@ -1,0 +1,75 @@
+{% extends "base.html" %} {% block title %}Client Dashboard{% endblock %} {% block content %}
+<h2>📂 Client Dashboard</h2>
+
+<!-- Case Form -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">Submit a Case</div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Case Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Case Description</label>
+                <textarea name="description" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Priority</label>
+                <select name="priority" class="form-select">
+                    <option value="Normal">Normal</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-success">Submit Case</button>
+        </form>
+    </div>
+</div>
+
+<!-- Case List -->
+<div class="card">
+    <div class="card-header bg-secondary text-white">Your Cases</div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td>{{ case.id }}</td>
+                    <td>{{ case.title }}</td>
+                    <td>{{ case.category if case.category else "Uncategorized" }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if case.priority == 'Urgent' %} bg-danger 
+                            {% elif case.priority == 'High' %} bg-warning 
+                            {% else %} bg-secondary {% endif %}">
+                            {{ case.priority }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if case.status == "Pending" %}
+                        <span class="badge bg-info">Pending</span> {% elif case.status == "In Progress" %}
+                        <span class="badge bg-warning text-dark">In Progress</span> {% elif case.status == "Resolved" %}
+                        <span class="badge bg-success">Resolved</span> {% else %}
+                        <span class="badge bg-secondary">{{ case.status }}</span> {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No cases submitted yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

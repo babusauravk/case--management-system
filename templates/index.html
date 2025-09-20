@@ -1,0 +1,96 @@
+{% extends "base.html" %} {% block title %}Welcome - Case Management System{% endblock %} {% block content %}
+<style>
+    /* Hero Section */
+    
+    .hero {
+        background: linear-gradient(to right, #1e3c72, #2a5298);
+        color: white;
+        padding: 100px 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    
+    .hero h1 {
+        font-size: 3.2rem;
+        font-weight: 700;
+    }
+    
+    .hero p {
+        font-size: 1.2rem;
+        margin-top: 15px;
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero a {
+        margin-top: 20px;
+    }
+    /* Feature Cards */
+    
+    .feature-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        border-radius: 15px;
+        padding: 30px 20px;
+        min-height: 400px;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0px 6px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .feature-card img {
+        max-height: 200px;
+        object-fit: cover;
+        margin-top: 15px;
+        border-radius: 12px;
+    }
+</style>
+
+<!-- Hero Section -->
+<div class="hero">
+    <h1>⚖️ Judicial Case Management System</h1>
+    <p class="lead">A modern digital solution to manage court cases — submit, assign, and monitor with ease.</p>
+    <a href="{{ url_for('login') }}" class="btn btn-lg btn-warning text-dark fw-bold">🔑 Login to Continue</a>
+</div>
+
+<!-- Features Section -->
+<div class="container">
+    <div class="row text-center">
+        <!-- Client -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow feature-card">
+                <h3 class="card-title">Clients</h3>
+                <p class="card-text">Submit cases and track their progress seamlessly.</p>
+                <img src="{{ url_for('static', filename='images/client.jpg') }}" alt="Client" class="img-fluid">
+            </div>
+        </div>
+
+        <!-- Judge -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow feature-card">
+                <h3 class="card-title">Judges</h3>
+                <p class="card-text">Review and update case statuses efficiently.</p>
+                <img src="{{ url_for('static', filename='images/judge.jpg') }}" alt="Judge" class="img-fluid">
+            </div>
+        </div>
+
+        <!-- Admin -->
+        <div class="col-md-4 mb-4">
+            <div class="card shadow feature-card">
+                <h3 class="card-title">Admins</h3>
+                <p class="card-text">Add judges, assign cases, and oversee the system.</p>
+                <img src="{{ url_for('static', filename='images/admin.jpg') }}" alt="Admin" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+<div class="text-center mt-5">
+    <h2>🚀 Ready to simplify case management?</h2>
+    <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg mt-3">Get Started Now</a>
+</div>
+{% endblock %}

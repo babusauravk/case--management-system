@@ -1,0 +1,103 @@
+{% extends "base.html" %} {% block title %}Admin Dashboard{% endblock %} {% block content %}
+
+<!-- Add Judge -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">Add Judge</div>
+    <div class="card-body">
+        <form method="POST" action="/admin/add_judge" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="name" class="form-control" placeholder="Judge Name" required>
+            </div>
+            <div class="col-md-4">
+                <input type="email" name="email" class="form-control" placeholder="Judge Email" required>
+            </div>
+            <div class="col-md-4">
+                <input type="text" name="specialization" class="form-control" placeholder="Specialization">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">Add Judge</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- All Cases -->
+<div class="card">
+    <div class="card-header bg-secondary text-white">All Cases</div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Judge</th>
+                    <th>Assign Judge</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td>{{ case.id }}</td>
+                    <td>{{ case.title }}</td>
+                    <td>
+                        <form method="POST" action="/admin/category/{{ case.id }}" class="d-flex">
+                            <select name="category" class="form-select form-select-sm me-2">
+                                    <option value="Civil" {% if case.category=="Civil" %}selected{% endif %}>Civil</option>
+                                    <option value="Criminal" {% if case.category=="Criminal" %}selected{% endif %}>Criminal</option>
+                                    <option value="Family" {% if case.category=="Family" %}selected{% endif %}>Family</option>
+                                    <option value="Corporate" {% if case.category=="Corporate" %}selected{% endif %}>Corporate</option>
+                                    <option value="General" {% if case.category=="General" %}selected{% endif %}>General</option>
+                                </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Set</button>
+                        </form>
+                    </td>
+                    <td>
+                        <span class="badge 
+                                {% if case.priority == 'Urgent' %} bg-danger 
+                                {% elif case.priority == 'High' %} bg-warning 
+                                {% else %} bg-secondary {% endif %}">
+                                {{ case.priority }}
+                            </span>
+                    </td>
+                    <td>
+                        {% if case.status == "Pending" %}
+                        <span class="badge bg-info">Pending</span> {% elif case.status == "In Progress" %}
+                        <span class="badge bg-warning text-dark">In Progress</span> {% elif case.status == "Resolved" %}
+                        <span class="badge bg-success">Resolved</span> {% else %}
+                        <span class="badge bg-secondary">{{ case.status }}</span> {% endif %}
+                    </td>
+                    <td>
+                        {% if case.judge %} {{ case.judge.name }} {% else %}
+                        <span class="text-muted">Unassigned</span> {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="/admin/assign/{{ case.id }}" class="d-flex">
+                            <select name="judge_id" class="form-select form-select-sm me-2">
+                                    {% for judge in judges %}
+                                        <option value="{{ judge.id }}" {% if case.judge_id==judge.id %}selected{% endif %}>
+                                            {{ judge.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            <button type="submit" class="btn btn-sm btn-success">Assign</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted">No cases yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+
+</body>
+
+</html>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %} {% block title %}Judge Dashboard{% endblock %} {% block content %}
+
+<!-- Assigned Cases -->
+<div class="card">
+    <div class="card-header bg-secondary text-white">Assigned Cases</div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for case in cases %}
+                <tr>
+                    <td>{{ case.id }}</td>
+                    <td>{{ case.title }}</td>
+                    <td>{{ case.category if case.category else "Uncategorized" }}</td>
+                    <td>
+                        <span class="badge 
+                                {% if case.priority == 'Urgent' %} bg-danger 
+                                {% elif case.priority == 'High' %} bg-warning 
+                                {% else %} bg-secondary {% endif %}">
+                                {{ case.priority }}
+                            </span>
+                    </td>
+                    <td>
+                        {% if case.status == "Pending" %}
+                        <span class="badge bg-info">Pending</span> {% elif case.status == "In Progress" %}
+                        <span class="badge bg-warning text-dark">In Progress</span> {% elif case.status == "Resolved" %}
+                        <span class="badge bg-success">Resolved</span> {% else %}
+                        <span class="badge bg-secondary">{{ case.status }}</span> {% endif %}
+                    </td>
+                    <td>
+                        <form method="POST" action="/judge/update/{{ case.id }}">
+                            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="Pending" {% if case.status == "Pending" %}selected{% endif %}>Pending</option>
+                                    <option value="In Progress" {% if case.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                                    <option value="Resolved" {% if case.status == "Resolved" %}selected{% endif %}>Resolved</option>
+                                </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted">No cases assigned yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+</div>
+
+</body>
+
+</html>
+{% endblock %}
